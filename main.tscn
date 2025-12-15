@@ -1,0 +1,401 @@
+[gd_scene load_steps=6 format=3 uid="uid://b0nemjtvovp54"]
+
+[ext_resource type="Script" uid="uid://8yhg0wbvjuo0" path="res://Main.gd" id="1_ig7tw"]
+[ext_resource type="Texture2D" uid="uid://rkcmw3477hnp" path="res://82.jpg" id="2_0xm2m"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ig7tw"]
+bg_color = Color(0.86, 0.84208333, 0.81700003, 0.5372549)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0xm2m"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ig7tw"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_ig7tw")
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="Background" type="TextureRect" parent="UI"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture = ExtResource("2_0xm2m")
+
+[node name="GameUI" type="Control" parent="UI"]
+process_mode = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ButtonRow" type="HBoxContainer" parent="UI/GameUI"]
+process_mode = 3
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -230.0
+offset_bottom = -60.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="NoButton" type="Button" parent="UI/GameUI/ButtonRow"]
+process_mode = 3
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 40
+action_mode = 0
+text = "NO"
+
+[node name="YesButton" type="Button" parent="UI/GameUI/ButtonRow"]
+process_mode = 3
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 40
+action_mode = 0
+text = "YES"
+
+[node name="TimerLabel" type="Label" parent="UI/GameUI"]
+process_mode = 3
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -25.5
+offset_top = 230.0
+offset_right = 25.5
+offset_bottom = 293.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 45
+text = "60"
+horizontal_alignment = 1
+
+[node name="PauseButton" type="Button" parent="UI/GameUI"]
+process_mode = 2
+layout_mode = 1
+offset_top = 57.0
+offset_right = 70.0
+offset_bottom = 127.0
+theme_override_font_sizes/font_size = 40
+action_mode = 0
+text = "||"
+
+[node name="ScoreLabel" type="Label" parent="UI/GameUI"]
+process_mode = 3
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.694
+anchor_top = 0.027
+anchor_right = 0.9990001
+anchor_bottom = 0.066
+offset_left = 0.32000732
+offset_top = 0.43999863
+offset_right = -0.2800293
+offset_bottom = -0.47999573
+grow_horizontal = 0
+theme_override_colors/font_color = Color(0.22745098, 0.22745098, 0.22745098, 1)
+theme_override_font_sizes/font_size = 35
+theme_override_styles/normal = SubResource("StyleBoxFlat_ig7tw")
+text = "SCORE     0"
+
+[node name="ComboPanel" type="Panel" parent="UI/GameUI"]
+process_mode = 3
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.65000004
+anchor_top = 0.065000005
+anchor_right = 1.0
+anchor_bottom = 0.105000004
+offset_left = -30.00003
+offset_top = -0.20000458
+offset_right = -11.0
+offset_bottom = -0.40000916
+grow_horizontal = 0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_0xm2m")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/GameUI/ComboPanel"]
+process_mode = 3
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.263
+anchor_top = -0.2
+anchor_right = 0.97400004
+anchor_bottom = 1.192
+offset_left = -4.132004
+offset_top = -1.000001
+offset_right = 0.065200806
+offset_bottom = 0.00799942
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 1
+
+[node name="ComboDotsLabel" type="Label" parent="UI/GameUI/ComboPanel/HBoxContainer"]
+process_mode = 3
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_colors/font_color = Color(0.8047426, 0.80474263, 0.8047426, 1)
+theme_override_font_sizes/font_size = 30
+text = "● ● ● ● ●"
+vertical_alignment = 1
+
+[node name="ComboCountsLabel" type="Label" parent="UI/GameUI/ComboPanel/HBoxContainer"]
+process_mode = 3
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_colors/font_color = Color(0.22745098, 0.22745098, 0.22745098, 1)
+theme_override_font_sizes/font_size = 40
+text = "x1"
+vertical_alignment = 1
+
+[node name="CenterArea" type="Control" parent="UI/GameUI"]
+process_mode = 3
+physics_interpolation_mode = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/GameUI/CenterArea"]
+process_mode = 3
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -106.5
+offset_right = 150.0
+offset_bottom = 106.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 53
+alignment = 1
+
+[node name="Box1" type="ColorRect" parent="UI/GameUI/CenterArea/VBoxContainer"]
+process_mode = 3
+custom_minimum_size = Vector2(400, 150)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Label1" type="Label" parent="UI/GameUI/CenterArea/VBoxContainer/Box1"]
+process_mode = 3
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -64.5
+offset_top = -48.0
+offset_right = 64.5
+offset_bottom = 48.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 70
+theme_override_styles/focus = SubResource("StyleBoxEmpty_ig7tw")
+text = "Red"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Box2" type="ColorRect" parent="UI/GameUI/CenterArea/VBoxContainer"]
+process_mode = 3
+custom_minimum_size = Vector2(400, 150)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Label2" type="Label" parent="UI/GameUI/CenterArea/VBoxContainer/Box2"]
+process_mode = 3
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -64.5
+offset_top = -48.0
+offset_right = 64.5
+offset_bottom = 48.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 70
+text = "Red"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PausePanel" type="Panel" parent="UI"]
+process_mode = 2
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = -20.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="ResumeButton" type="Button" parent="UI/PausePanel"]
+process_mode = 2
+layout_mode = 1
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -83.5
+offset_top = -251.0
+offset_right = 83.5
+offset_bottom = -188.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 40
+action_mode = 0
+text = "RESUME"
+
+[node name="RestartButton" type="Button" parent="UI/PausePanel"]
+process_mode = 2
+layout_mode = 1
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -87.5
+offset_top = -121.0
+offset_right = 87.5
+offset_bottom = -58.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 40
+action_mode = 0
+text = "RESTART"
+
+[node name="LeaderboardButton" type="Button" parent="UI/PausePanel"]
+process_mode = 2
+layout_mode = 1
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -147.5
+offset_top = 9.0
+offset_right = 147.5
+offset_bottom = 72.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 40
+action_mode = 0
+text = "LEADERBOARD"
+
+[node name="QuitButton" type="Button" parent="UI/PausePanel"]
+process_mode = 2
+layout_mode = 1
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -52.0
+offset_top = 139.0
+offset_right = 52.0
+offset_bottom = 202.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 40
+action_mode = 0
+text = "QUIT"
+
+[node name="LeaderboardPanel" type="Panel" parent="UI"]
+process_mode = 3
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LeaderboardLabel" type="RichTextLabel" parent="UI/LeaderboardPanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -296.5
+offset_top = -413.5
+offset_right = 296.5
+offset_bottom = 413.5
+grow_horizontal = 2
+grow_vertical = 2
+bbcode_enabled = true
+
+[node name="CloseLeaderboardButton" type="Button" parent="UI/LeaderboardPanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 229.0
+offset_top = -513.0
+offset_right = 306.0
+offset_bottom = -436.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 50
+action_mode = 0
+text = "X"
+
+[node name="FinalScorePanel" type="Panel" parent="UI"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="FinalScoreLabel" type="Label" parent="UI/FinalScorePanel"]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -189.5
+offset_bottom = -61.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 50
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="OkButton" type="Button" parent="UI/FinalScorePanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = 76.0
+offset_right = 50.0
+offset_bottom = 176.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 50
+action_mode = 0
+text = "OK"
+
+[connection signal="pressed" from="UI/GameUI/PauseButton" to="." method="_on_PauseButton_pressed"]
